@@ -1,0 +1,30 @@
+
+> bloxchain
+> tsx bloxchain/rehearse.ts
+
+Anvil Sepolia fork block=12264353 hardfork=Bpo2
+factory=0xd0B7fb73518a6F02A06213c909EcB9F410C48Da8 implementation=0xcD82b509a099B69e612eBC8c20bBe9f900b17402 mintGasLimit=100000000
+owner=0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e broadcaster=0x9198D7dFe9AF1D4717669c7a7867829f9eE9859B recovery=0x6862460fe4a23560B2D33770d590379518370dea refusedRecipient=0x67dfa0C03c07f0Fb2C700f00cB666AbB898Ca19c
+BasicFactory self-owner mint gas=16152497 block=12264354 status=success tx=0xcc5b89245320674bd746e6c522244c43060dc7966f6504218d99df6822956518
+BLOX_ACCOUNT_ADDRESS=0xa27Ef255c5E9b50F8a9eE0b24580a8A90983AFCB
+Verified clone owner, broadcaster, recovery and timelock=86400s
+Deploy market stand-in gas=349208 block=12264355 status=success tx=0x9a119ba68f1e2e581006d2aa93bb5fe0ba96afa0c5cfb1737a513e34cad5809f
+Mint MockUSDC to BasicAccount gas=51369 block=12264356 status=success tx=0x6513d8ec586fd6ed345c8031f809dfe80540d96b59dae6b3a51cca1ca9f3d0db
+market=0x3b5d692af85e67b6206119c9bca4adc96afb0092 token=0x240b0316df57887dbbe58b586508b19e633a14aa startingFunds=10000000 budget=3000000 (6 decimals)
+Guard configuration gas=2035616 block=12264357 status=success tx=0x0a63abf5823cc50d9002489eb651978327e5793fcf019ef754b2620f2f74dddf
+Guard configuration inner txId=1 status=COMPLETED
+Role configuration gas=1982097 block=12264358 status=success tx=0x89ca788e8daf1ea1f9c7f929e5b7296e8dcd1c8041ff5bd4701cf037c6b7da38
+Role configuration inner txId=2 status=COMPLETED
+Allowed approve(address,uint256) (0x095ea7b3) on 0x240b0316df57887dbbe58b586508b19e633a14aa
+Allowed fundTask(uint256) (0xd1ff21c2) on 0x3b5d692af85e67b6206119c9bca4adc96afb0092
+transfer(address,uint256) (0xa9059cbb) whitelist=[]
+Approve MockUSDC to stand-in gas=473209 block=12264359 status=success tx=0x87272a6dda06770ecba2b17c16c198b6e6bdb3ac90bc3f541418046f5bf33671
+Approve inner txId=3 status=COMPLETED
+Allowance after approve=3000000
+Call stand-in fundTask gas=461323 block=12264360 status=success tx=0x893421c5ef990e71505e2555d953a5dd2da794cdcdccfe44cf29c00e35610ea2
+Fund task inner txId=4 status=COMPLETED
+Stand-in funded[0xa27Ef255c5E9b50F8a9eE0b24580a8A90983AFCB]=3000000, allowance consumed
+Refused ERC-20 transfer gas=61217 block=12264361 status=reverted tx=0x3f624b1d1952767723270945cdccf09d330e862313c3832c59bd659a89455119
+Decoded revert NoPermission(0x9198D7dFe9AF1D4717669c7a7867829f9eE9859B) data=0xf37a34420000000000000000000000009198d7dfe9af1d4717669c7a7867829f9ee9859b
+Final balances: requester=7000000 stand-in=3000000 recipient=0
+Owner EIP-712 signatures and read calls used 0 on-chain gas. No timelock advance was used.

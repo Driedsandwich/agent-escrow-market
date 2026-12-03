@@ -1,0 +1,50 @@
+
+> ens:records
+> tsx ens/records.ts
+
+Anvil Sepolia fork block=12264353 hardfork=Bpo2
+Register ERC-8004 identity for requester.aem-pay-on-pass-20261204.eth gas=500049 block=12264383 status=success tx=0x084e2d9c561323a4fef8a27ed9fd3fdda6a2cc1dc3a354ac7b3246935878a0d8
+REQUESTER_AGENT_ID=11518
+Write 7 text records for requester.aem-pay-on-pass-20261204.eth gas=478363 block=12264384 status=success tx=0x8516f2b2df75e27d48f4a47f7fdfe21da0bfe0e6116b80afddab60fc82eecb2a
+requester.aem-pay-on-pass-20261204.eth description=Posts coding tasks and funds pay-on-pass escrow.
+requester.aem-pay-on-pass-20261204.eth url=https://github.com/Driedsandwich/agent-escrow-market
+requester.aem-pay-on-pass-20261204.eth aem.role=requester
+requester.aem-pay-on-pass-20261204.eth aem.mcp.endpoint=http://127.0.0.1:8787/requester/mcp
+requester.aem-pay-on-pass-20261204.eth aem.treasury=0xa27Ef255c5E9b50F8a9eE0b24580a8A90983AFCB
+requester.aem-pay-on-pass-20261204.eth aem.erc8004.agentId=11518
+requester.aem-pay-on-pass-20261204.eth agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11518]=1
+Set primary name for 0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e gas=159071 block=12264385 status=success tx=0x9989bcecd09cdcc01e0fd51356ba89acf354461dff461d0c710c6a25247134c1
+0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e reverse=requester.aem-pay-on-pass-20261204.eth
+Register ERC-8004 identity for worker-a.aem-pay-on-pass-20261204.eth gas=477354 block=12264386 status=success tx=0x2a7adab6e04e7635e6319075db2d59a50fed917c4c754d5989b38ea4c904da92
+WORKER_A_AGENT_ID=11519
+Write 6 text records for worker-a.aem-pay-on-pass-20261204.eth gas=395941 block=12264387 status=success tx=0x9e3b36b243b00bdec27ce9c677be4c7f1b066ccf4a7ea35eebdaa77d910a315b
+worker-a.aem-pay-on-pass-20261204.eth description=Bids on coding tasks and submits implementations.
+worker-a.aem-pay-on-pass-20261204.eth url=https://github.com/Driedsandwich/agent-escrow-market
+worker-a.aem-pay-on-pass-20261204.eth aem.role=worker
+worker-a.aem-pay-on-pass-20261204.eth aem.mcp.endpoint=http://127.0.0.1:8787/worker-a/mcp
+worker-a.aem-pay-on-pass-20261204.eth aem.erc8004.agentId=11519
+worker-a.aem-pay-on-pass-20261204.eth agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11519]=1
+Set primary name for 0x7aa82683Bd96D65A771110E17F5dd8d4BCE44048 gas=159059 block=12264388 status=success tx=0x4d608b3c92e434564909e674aa19e48737e4c3aaee3cfc278463cf056cdaebd6
+0x7aa82683Bd96D65A771110E17F5dd8d4BCE44048 reverse=worker-a.aem-pay-on-pass-20261204.eth
+Register ERC-8004 identity for worker-b.aem-pay-on-pass-20261204.eth gas=477354 block=12264389 status=success tx=0x05e38c75005c8cb1738d65db2c840efbf678a8760007efdfa8a11fd5570fe935
+WORKER_B_AGENT_ID=11520
+Write 6 text records for worker-b.aem-pay-on-pass-20261204.eth gas=395941 block=12264390 status=success tx=0xec3169b92d6af1b54770057795076dd1cf274aef0c5077c778e04761afa8fcde
+worker-b.aem-pay-on-pass-20261204.eth description=Bids on coding tasks and submits implementations.
+worker-b.aem-pay-on-pass-20261204.eth url=https://github.com/Driedsandwich/agent-escrow-market
+worker-b.aem-pay-on-pass-20261204.eth aem.role=worker
+worker-b.aem-pay-on-pass-20261204.eth aem.mcp.endpoint=http://127.0.0.1:8787/worker-b/mcp
+worker-b.aem-pay-on-pass-20261204.eth aem.erc8004.agentId=11520
+worker-b.aem-pay-on-pass-20261204.eth agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11520]=1
+Set primary name for 0x0d56c2A83f3eA1A717e84B47FEB782Bc6C91f220 gas=159059 block=12264391 status=success tx=0xc2ebd163525355810b66d28945f3a4168c12651ee73bafa9aaad5368bf09e751
+0x0d56c2A83f3eA1A717e84B47FEB782Bc6C91f220 reverse=worker-b.aem-pay-on-pass-20261204.eth
+Register ERC-8004 identity for evaluator.aem-pay-on-pass-20261204.eth gas=500145 block=12264392 status=success tx=0x0d2d6c95cabc20b718e0408faefcfd3099483fc494650716271b4634825d6f3a
+EVALUATOR_AGENT_ID=11521
+Write 6 text records for evaluator.aem-pay-on-pass-20261204.eth gas=396121 block=12264393 status=success tx=0xa80dc8031a429e3a7628b4fa4bc0afcb2a01492f6a8484ac6d44fa767b7f0dd8
+evaluator.aem-pay-on-pass-20261204.eth description=Runs isolated tests and judges pay-on-pass deliveries.
+evaluator.aem-pay-on-pass-20261204.eth url=https://github.com/Driedsandwich/agent-escrow-market
+evaluator.aem-pay-on-pass-20261204.eth aem.role=evaluator
+evaluator.aem-pay-on-pass-20261204.eth aem.mcp.endpoint=http://127.0.0.1:8787/evaluator/mcp
+evaluator.aem-pay-on-pass-20261204.eth aem.erc8004.agentId=11521
+evaluator.aem-pay-on-pass-20261204.eth agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11521]=1
+Set primary name for 0x87566fE84e442c8915BBa8660E8A67b03ae107c6 gas=159071 block=12264394 status=success tx=0x4be802eb659edab6fd12ee4358c1c25807dd7da696f1cd8561d426b7b80a6c3f
+0x87566fE84e442c8915BBa8660E8A67b03ae107c6 reverse=evaluator.aem-pay-on-pass-20261204.eth

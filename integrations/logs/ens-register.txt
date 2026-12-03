@@ -1,0 +1,40 @@
+
+> ens:register
+> tsx ens/register.ts
+
+Anvil Sepolia fork block=12264353 hardfork=Bpo2
+Parent=aem-pay-on-pass-20261204.eth registrar=0xf633e7fc17e2bbe0d0965d18ec1821dcb754a3d3 owner=0x9B216DFeeDc3d7D8A6Df7A8cA71670b61Ee544d0
+Deploy resolver for aem-pay-on-pass-20261204.eth gas=177902 block=12264362 status=success tx=0x4b241732c690fc637810bb21026fe0b4af421c9bf56e9c5284b4fca77c2d80f0
+Deploy resolver for aem-pay-on-pass-20261204.eth address=0x1Af0e1c5103224c0e8318B9941649FF6F9Ccdcd3
+Deploy UserRegistry gas=201834 block=12264363 status=success tx=0xfb21ffb81f7cd5ba83c2d4ca4d2a3e8aa2ada48cbe13097adab536490318ef2a
+Deploy UserRegistry address=0x23C274E975fF0ad574b6A42f0dEBF7A21a0f05DF
+Initial quote base=8000021 premium=0 MockUSDC base units
+Commit parent .eth name gas=45438 block=12264364 status=success tx=0x2bdf62ad25a87d54a026f022d9d8a3d4143363567f9c23adbcc13420bf6b0f37
+Commitment window min=60s max=86400s earliest=1796318801
+Anvil reached commitment age 60s
+Registration cost=8000021 MockUSDC base units (6 decimals)
+Mint registration MockUSDC gas=51369 block=12264366 status=success tx=0xb91117ae1110299efbe0af61e5e49e6e311b70e5b3cacbcecdd461cee7dac86f
+Approve registrar fee gas=46354 block=12264367 status=success tx=0x6d95500a3bc74e48cb979eb53a4f493f24c758b4d83a2d3b7c59f52b2d600a5d
+Register parent .eth name gas=238194 block=12264368 status=success tx=0xe12a7fcc4b975bff7e5cfd91c80ac42c426ac967d9ead09b9c0916511d9d9a79
+Link UserRegistry to .eth parent gas=80963 block=12264369 status=success tx=0xe155b1eae889cffcb0df77595797eb06940dfde5844b3147e099df92956e4374
+Set forward address for aem-pay-on-pass-20261204.eth gas=111749 block=12264370 status=success tx=0x109b52fd256bc7e9c1fda367485f1b4e0bd63f5a94de41ba24d0a4d337250506
+Deploy resolver for requester.aem-pay-on-pass-20261204.eth gas=204324 block=12264371 status=success tx=0x6c174c5489283c068a207cb5b55a51b009a79ca48d07254c0f4ebf69810d6230
+Deploy resolver for requester.aem-pay-on-pass-20261204.eth address=0xf772672908549bf66f556930cFA0a7e5C11874d8
+Register requester.aem-pay-on-pass-20261204.eth gas=172800 block=12264372 status=success tx=0x396392564e11ebb2339d289acde981bf1d468994feec8753cffbf3e8db290428
+Set forward address for requester.aem-pay-on-pass-20261204.eth gas=112773 block=12264373 status=success tx=0xc20317afb050309cacddc04ef6a6559d3b60e12e4c8f9d748d3bb9d414a090b3
+requester.aem-pay-on-pass-20261204.eth owner=0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e forward=0x373013da1cc29c553eba7327f8d2eb6f1f8bb91e
+Deploy resolver for worker-a.aem-pay-on-pass-20261204.eth gas=204324 block=12264374 status=success tx=0xfaae4698db97bc51b8d5d5d1b8f3c0fa3121c7403caa14f6a7bd334681c6824c
+Deploy resolver for worker-a.aem-pay-on-pass-20261204.eth address=0x88B57e4C72150985Cc4FEe938c8bB6757411bB6b
+Register worker-a.aem-pay-on-pass-20261204.eth gas=172788 block=12264375 status=success tx=0x939139798fc95c581efbda7524947dc80e81cb7568ae484f73a0263f0c3a0c70
+Set forward address for worker-a.aem-pay-on-pass-20261204.eth gas=112761 block=12264376 status=success tx=0xa6f7ec13546e22a122a5c32c349cd1165d14f7b51b2b0b321de1b39723004a1d
+worker-a.aem-pay-on-pass-20261204.eth owner=0x7aa82683Bd96D65A771110E17F5dd8d4BCE44048 forward=0x7aa82683bd96d65a771110e17f5dd8d4bce44048
+Deploy resolver for worker-b.aem-pay-on-pass-20261204.eth gas=204324 block=12264377 status=success tx=0xc077510836ce43b89c5462b86cfef27bcbb763ca7d7766a529bdfff38cc4cabc
+Deploy resolver for worker-b.aem-pay-on-pass-20261204.eth address=0x10058944F8896D412DE287EC23beBE7b8460D60a
+Register worker-b.aem-pay-on-pass-20261204.eth gas=172788 block=12264378 status=success tx=0x8d7fae77c906808d95d674f14dcab385e3cf21e514b034b9365f07cc5d8fb842
+Set forward address for worker-b.aem-pay-on-pass-20261204.eth gas=112761 block=12264379 status=success tx=0xbc90f1703fc09e72850ae741c94a06c79d8b561252bf9205a1c6a59ed4c7fa96
+worker-b.aem-pay-on-pass-20261204.eth owner=0x0d56c2A83f3eA1A717e84B47FEB782Bc6C91f220 forward=0x0d56c2a83f3ea1a717e84b47feb782bc6c91f220
+Deploy resolver for evaluator.aem-pay-on-pass-20261204.eth gas=204324 block=12264380 status=success tx=0x17e123d86ba9fba4f94f762ab544bdd0216c591cdc7104a11c760fc10b839909
+Deploy resolver for evaluator.aem-pay-on-pass-20261204.eth address=0x8D8b9844676cF2A6Ca6D3B59FFF29E784e5c3327
+Register evaluator.aem-pay-on-pass-20261204.eth gas=172800 block=12264381 status=success tx=0xf7638d6319448eebc524084db7f23c37f89ee873be1c2347922032e57bce6be1
+Set forward address for evaluator.aem-pay-on-pass-20261204.eth gas=112773 block=12264382 status=success tx=0xcf19fe71b319515be5ee98294b8649d09a8e08b83c408d9e4963ef63d2e55a3d
+evaluator.aem-pay-on-pass-20261204.eth owner=0x87566fE84e442c8915BBa8660E8A67b03ae107c6 forward=0x87566fe84e442c8915bba8660e8a67b03ae107c6

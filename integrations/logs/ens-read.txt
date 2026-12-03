@@ -1,0 +1,101 @@
+
+> ens:read
+> tsx ens/read.ts
+
+Anvil Sepolia fork block=12264353 hardfork=Bpo2
+{
+  "parent": "aem-pay-on-pass-20261204.eth",
+  "owner": "0x9B216DFeeDc3d7D8A6Df7A8cA71670b61Ee544d0",
+  "forward": "0x9b216dfeedc3d7d8a6df7a8ca71670b61ee544d0",
+  "resolver": "0x1Af0e1c5103224c0e8318B9941649FF6F9Ccdcd3",
+  "subregistry": "0x23C274E975fF0ad574b6A42f0dEBF7A21a0f05DF"
+}
+{
+  "name": "requester.aem-pay-on-pass-20261204.eth",
+  "owner": "0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e",
+  "tokenId": "55597991539941625463419901007833159423292592442544843298503901129941461237760",
+  "resolver": "0xf772672908549bf66f556930cFA0a7e5C11874d8",
+  "forward": "0x373013da1cc29c553eba7327f8d2eb6f1f8bb91e",
+  "reverse": "requester.aem-pay-on-pass-20261204.eth",
+  "text": {
+    "description": "Posts coding tasks and funds pay-on-pass escrow.",
+    "url": "https://github.com/Driedsandwich/agent-escrow-market",
+    "aem.role": "requester",
+    "aem.mcp.endpoint": "http://127.0.0.1:8787/requester/mcp",
+    "aem.erc8004.agentId": "11518",
+    "aem.treasury": "0xa27Ef255c5E9b50F8a9eE0b24580a8A90983AFCB",
+    "agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11518]": "1"
+  },
+  "identity": {
+    "registry": "0x8004a818bfb912233c491871b3d84c89a494bd9e",
+    "agentId": "11518",
+    "owner": "0x373013DA1cC29c553eBa7327f8D2Eb6f1f8Bb91e",
+    "registryClaim": "confirmed"
+  }
+}
+{
+  "name": "worker-a.aem-pay-on-pass-20261204.eth",
+  "owner": "0x7aa82683Bd96D65A771110E17F5dd8d4BCE44048",
+  "tokenId": "26113042174672932157123912781124389019376264791254742212700048242628924276736",
+  "resolver": "0x88B57e4C72150985Cc4FEe938c8bB6757411bB6b",
+  "forward": "0x7aa82683bd96d65a771110e17f5dd8d4bce44048",
+  "reverse": "worker-a.aem-pay-on-pass-20261204.eth",
+  "text": {
+    "description": "Bids on coding tasks and submits implementations.",
+    "url": "https://github.com/Driedsandwich/agent-escrow-market",
+    "aem.role": "worker",
+    "aem.mcp.endpoint": "http://127.0.0.1:8787/worker-a/mcp",
+    "aem.erc8004.agentId": "11519",
+    "agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11519]": "1"
+  },
+  "identity": {
+    "registry": "0x8004a818bfb912233c491871b3d84c89a494bd9e",
+    "agentId": "11519",
+    "owner": "0x7aa82683Bd96D65A771110E17F5dd8d4BCE44048",
+    "registryClaim": "confirmed"
+  }
+}
+{
+  "name": "worker-b.aem-pay-on-pass-20261204.eth",
+  "owner": "0x0d56c2A83f3eA1A717e84B47FEB782Bc6C91f220",
+  "tokenId": "30950306190298294434137745234670375969218409336712514966356021048469291532288",
+  "resolver": "0x10058944F8896D412DE287EC23beBE7b8460D60a",
+  "forward": "0x0d56c2a83f3ea1a717e84b47feb782bc6c91f220",
+  "reverse": "worker-b.aem-pay-on-pass-20261204.eth",
+  "text": {
+    "description": "Bids on coding tasks and submits implementations.",
+    "url": "https://github.com/Driedsandwich/agent-escrow-market",
+    "aem.role": "worker",
+    "aem.mcp.endpoint": "http://127.0.0.1:8787/worker-b/mcp",
+    "aem.erc8004.agentId": "11520",
+    "agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11520]": "1"
+  },
+  "identity": {
+    "registry": "0x8004a818bfb912233c491871b3d84c89a494bd9e",
+    "agentId": "11520",
+    "owner": "0x0d56c2A83f3eA1A717e84B47FEB782Bc6C91f220",
+    "registryClaim": "confirmed"
+  }
+}
+{
+  "name": "evaluator.aem-pay-on-pass-20261204.eth",
+  "owner": "0x87566fE84e442c8915BBa8660E8A67b03ae107c6",
+  "tokenId": "43128230294241867892711250618764123637207577646008093936002484755798077472768",
+  "resolver": "0x8D8b9844676cF2A6Ca6D3B59FFF29E784e5c3327",
+  "forward": "0x87566fe84e442c8915bba8660e8a67b03ae107c6",
+  "reverse": "evaluator.aem-pay-on-pass-20261204.eth",
+  "text": {
+    "description": "Runs isolated tests and judges pay-on-pass deliveries.",
+    "url": "https://github.com/Driedsandwich/agent-escrow-market",
+    "aem.role": "evaluator",
+    "aem.mcp.endpoint": "http://127.0.0.1:8787/evaluator/mcp",
+    "aem.erc8004.agentId": "11521",
+    "agent-registration[0x0001000003aa36a7148004a818bfb912233c491871b3d84c89a494bd9e][11521]": "1"
+  },
+  "identity": {
+    "registry": "0x8004a818bfb912233c491871b3d84c89a494bd9e",
+    "agentId": "11521",
+    "owner": "0x87566fE84e442c8915BBa8660E8A67b03ae107c6",
+    "registryClaim": "confirmed"
+  }
+}
