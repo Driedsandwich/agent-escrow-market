@@ -1,0 +1,21 @@
+{
+  "name": "@aem/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "default": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "viem": "2.31.4",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.7.0"
+  }
+}
