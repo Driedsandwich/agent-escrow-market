@@ -1,0 +1,8 @@
+{
+  "files": {
+    "test_hidden.py": "import pytest\nfrom solution import parse_duration\n\n\ndef test_three_components():\n    assert parse_duration(\"4d2h5m\") == 353100\n\n\ndef test_singular_units():\n    assert parse_duration(\"1 day 1 hour 1 second\") == 90001\n\n\ndef test_repeated_unit():\n    assert parse_duration(\"2m3min\") == 300\n\n\ndef test_minutes_then_hours():\n    assert parse_duration(\"20m2h\") == 8400\n\n\ndef test_reject_decimal():\n    with pytest.raises(ValueError):\n        parse_duration(\"1.5h\")\n\n\ndef test_reject_trailing_text():\n    with pytest.raises(ValueError):\n        parse_duration(\"3s extra\")\n"
+  },
+  "salt": "0xdededededededededededededededededededededededededededededededede",
+  "schema": "aem.hidden/0",
+  "task_id": 1
+}

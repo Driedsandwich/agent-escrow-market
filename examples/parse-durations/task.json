@@ -1,0 +1,16 @@
+{
+  "description": "Return the total seconds in one or more nonnegative integer duration components. Accept d/day/days, h/hr/hrs/hour/hours, m/min/mins/minute/minutes, and s/sec/secs/second/seconds case-insensitively. Components may be adjacent or separated by whitespace, with optional whitespace between each integer and its unit. Allow any order, repeated units and surrounding whitespace. Raise ValueError for empty input, missing or unknown units, or other malformed input.",
+  "entrypoint": "solution.py",
+  "function": "parse_duration",
+  "hidden_tests_commit": "0x426c2c8440cacdededa4ceeddf7e85ff3824a531f021a958ac3e484ea070d595",
+  "language": "python",
+  "limits": {
+    "max_delivery_bytes": 20000,
+    "timeout_seconds": 20
+  },
+  "schema": "aem.task/0",
+  "title": "Parse durations",
+  "visible_tests": {
+    "test_visible.py": "import pytest\nfrom solution import parse_duration\n\n\ndef test_compound():\n    assert parse_duration(\"1h30m\") == 5400\n\n\ndef test_seconds():\n    assert parse_duration(\"90s\") == 90\n\n\ndef test_days():\n    assert parse_duration(\"2 days\") == 172800\n\n\ndef test_mixed_case():\n    assert parse_duration(\"4 HOURS\") == 14400\n\n\ndef test_surrounding_spaces():\n    assert parse_duration(\" 15 min \") == 900\n\n\ndef test_zero():\n    assert parse_duration(\"0s\") == 0\n\n\ndef test_spaced_components():\n    assert parse_duration(\"3 hr 10 sec\") == 10810\n\n\ndef test_unknown_unit():\n    with pytest.raises(ValueError):\n        parse_duration(\"2 weeks\")\n"
+  }
+}

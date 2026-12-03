@@ -1,0 +1,7 @@
+{
+  "files": {
+    "solution.py": "import re\n\nUNITS = {\n    unit: seconds\n    for seconds, aliases in (\n        (86400, (\"d\", \"day\", \"days\")),\n        (3600, (\"h\", \"hr\", \"hrs\", \"hour\", \"hours\")),\n        (60, (\"m\", \"min\", \"mins\", \"minute\", \"minutes\")),\n        (1, (\"s\", \"sec\", \"secs\", \"second\", \"seconds\")),\n    )\n    for unit in aliases\n}\nCOMPONENT = re.compile(r\"([0-9]+)\\s*([a-z]+)\\s*\")\n\n\ndef parse_duration(value):\n    value = value.strip().lower()\n    if not value:\n        raise ValueError(\"Empty duration\")\n\n    total = 0\n    position = 0\n    while position < len(value):\n        match = COMPONENT.match(value, position)\n        if not match or match[2] not in UNITS:\n            raise ValueError(\"Invalid duration component\")\n        total += int(match[1]) * UNITS[match[2]]\n        position = match.end()\n    return total\n"
+  },
+  "schema": "aem.delivery/0",
+  "task_id": 1
+}

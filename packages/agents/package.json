@@ -1,0 +1,16 @@
+{
+  "name": "@aem/agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "requester": "node dist/main.js requester",
+    "worker": "node dist/main.js worker"
+  },
+  "dependencies": {
+    "@aem/core": "workspace:*",
+    "viem": "2.31.4"
+  }
+}
