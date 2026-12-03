@@ -54,6 +54,7 @@ export interface JobArtifacts {
 
 const jobCreated = getAbiItem({ abi: erc8183Abi, name: "JobCreated" });
 const taskPosted = getAbiItem({ abi: payOnPassHookAbi, name: "TaskPosted" });
+const bidPlaced = getAbiItem({ abi: payOnPassHookAbi, name: "BidPlaced" });
 const deliveryPublished = getAbiItem({ abi: payOnPassHookAbi, name: "DeliveryPublished" });
 const hiddenRevealed = getAbiItem({ abi: payOnPassHookAbi, name: "HiddenTestsRevealed" });
 const reportPublished = getAbiItem({ abi: payOnPassHookAbi, name: "ReportPublished" });
@@ -136,6 +137,16 @@ export class MarketClient {
       }))));
     }
     return jobs;
+  }
+
+  async getBids(id: bigint, blockNumber?: bigint) {
+    const head = blockNumber ?? await this.publicClient.getBlockNumber({ cacheTime: 0 });
+    const logs = await this.readRanges(head, (fromBlock, toBlock) => this.publicClient.getLogs({
+      address: this.hookAddress, event: bidPlaced, args: { jobId: id }, fromBlock, toBlock, strict: true,
+    }));
+    return logs.map(({ args, blockNumber, transactionHash }) => ({
+      bidder: args.bidder, amount: args.amount, blockNumber, transactionHash,
+    }));
   }
 
   async postTask(params: PostTaskParams): Promise<bigint> {

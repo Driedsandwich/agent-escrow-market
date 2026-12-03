@@ -19,7 +19,7 @@ const pythonSource = z.string().refine(
 );
 const pythonFiles = z.record(pythonFilename, pythonSource);
 
-export const taskSchema = z.object({
+const taskObject = z.object({
   schema: z.literal("aem.task/0"),
   title: z.string(),
   language: z.literal("python"),
@@ -32,9 +32,16 @@ export const taskSchema = z.object({
     timeout_seconds: z.number().finite().positive(),
     max_delivery_bytes: z.number().int().positive().safe(),
   }).strict(),
-}).strict().refine(
-  (task) => !Object.hasOwn(task.visible_tests, task.entrypoint),
-  "A visible test has the same name as the entrypoint",
+}).strict();
+
+const distinctEntrypoint = (task: Pick<z.infer<typeof taskObject>, "visible_tests" | "entrypoint">) =>
+  !Object.hasOwn(task.visible_tests, task.entrypoint);
+const entrypointConflict = "A visible test has the same name as the entrypoint";
+
+export const taskSchema = taskObject.refine(distinctEntrypoint, entrypointConflict);
+export const taskDraftSchema = taskObject.partial({ hidden_tests_commit: true }).refine(
+  distinctEntrypoint,
+  entrypointConflict,
 );
 
 export const deliverySchema = z.object({
