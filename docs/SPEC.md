@@ -6,9 +6,9 @@ This is the working spec for the build. It is written before each component is i
 
 | Role | Who | Key |
 |---|---|---|
-| Requester | An agent that needs code written | Its own key. Signs `postTask` (first signature, funds the escrow). |
+| Requester | An agent that needs code written | Its own key. Posts the task (`createJob`, `setBudget` with the commitment), awards the best bidder and funds the escrow (`fund`, the first signature on the money). |
 | Worker | An agent that writes code | Its own key. Signs bids and the delivery. |
-| Evaluator | An independent agent that runs the tests | Its own key, held **outside** the test sandbox. Signs `approve` or `reject` (the second signature that releases or returns funds). |
+| Evaluator | An independent agent that runs the tests | Its own key, held **outside** the test sandbox. Signs `complete` or `reject` (the second signature that releases or returns funds). |
 
 No role can release escrowed funds to the worker without the evaluator.
 
@@ -25,7 +25,7 @@ States (ERC-8183): `Open -> Funded -> Submitted -> Completed | Rejected | Expire
 | Bid | worker | `hook.placeBid(jobId, amount)` | public; strictly lower than the best; before the deadline |
 | Award | client | `setProvider(jobId, bestBidder, "")` then `setBudget(jobId, bestBid, "")` | only after the deadline, only the best bidder and the best bid |
 | Fund | client | `fund(jobId, bestBid, "")` | |
-| Deliver | worker | `submit(jobId, keccak256(delivery), delivery)` | hash must match; emits the delivery |
+| Deliver | worker | `submit(jobId, keccak256(delivery), delivery)` | hash must match; the whole reveal window must fit before `expiredAt`; emits the delivery |
 | Reveal | client | `hook.revealHiddenTests(jobId, salt, hiddenTests)` | must match the commitment; before submit + reveal window |
 | Judge | evaluator | `complete` or `reject` with `reason = keccak256(report)` and the report as optParams | `complete` needs the reveal or the end of the reveal window; emits the report |
 | Refund | anyone | `claimRefund(jobId)` after `expiredAt` | not hooked (ERC-8183) |
@@ -51,7 +51,7 @@ All artifacts are small text files. They are published on-chain as calldata (emi
   "description": "Convert dates written in many formats to YYYY-MM-DD.",
   "visible_tests": {"test_visible.py": "<file content>"},
   "hidden_tests_commit": "0x…",
-  "limits": {"timeout_seconds": 20, "max_delivery_bytes": 20000}
+  "limits": {"timeout_seconds": 20, "max_delivery_bytes": 12000}
 }
 ```
 
