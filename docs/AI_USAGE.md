@@ -24,7 +24,7 @@ All prompts that produced code are committed verbatim in `docs/prompts/`, number
 | `contracts/src/`, `contracts/test/`, `contracts/script/` | Codex (prompt 01) | Added the rule that a delivery must leave the whole reveal window before expiry (`SubmitTooLate`) and its test; checked deployment gas on anvil (all three contracts under 1,000,000 gas). |
 | `packages/core`, `packages/evaluator`, `runner/`, `examples/normalize-date/` | Codex (prompt 02) | Ran the Docker sandbox tests on macOS and added `AEM_WORK_DIR` so Docker on macOS can mount the work files. |
 | `integrations/` (ENS names, Bloxchain account) | Codex (prompt 03), on a local fork of Sepolia | Replaced machine-local paths in the logs with the repository URL. |
-| `packages/mcp`, `packages/agents`, `scripts/` | Codex (prompt 05) | (in progress) |
+| `packages/mcp`, `packages/agents`, `scripts/`, `examples/parse-durations/` | Codex (prompt 05) | Ran the whole local demo on macOS with the Docker evaluator (two jobs: one rejected and refunded, one paid) and checked that the logs carry no keys. |
 | `board/` | Codex (prompt 06) | (in progress) |
 
 ## Inside the product
