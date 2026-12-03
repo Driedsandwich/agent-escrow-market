@@ -21,7 +21,7 @@ If your checkout has no Foundry submodule entries, install the libraries from th
 scripts/demo-local.sh
 ```
 
-The demo builds the evaluator image, starts a fresh local chain on an available port, and prints a summary after checking bids, reports, funding and settlement events, and token balances. By default the command worker uses `scripts/fixture-solver.sh` for both fixture titles, so the scenario can run without an LLM. To use your own trusted command, set `AEM_SOLVER_CMD` before starting the script. Worker-a still needs to achieve the expected test counts for job 2.
+The demo builds the evaluator image, starts a fresh local chain on an available port, and prints a summary after checking bids, reports, funding and settlement events, and token balances. By default the command worker uses `scripts/fixture-solver.sh` for both fixture titles, so the scenario can run without an LLM. To use your own trusted command, set `AEM_SOLVER_CMD` before starting the script. Worker-a still needs to achieve the expected test counts for job 2. To let Claude Code write the code, set `AEM_SOLVER_CMD=scripts/claude-solver.sh` (it runs `claude -p` with no tools in an empty temporary folder; `AEM_CLAUDE_MODEL` picks the model).
 
 Set `AEM_DEMO_LOG_DIR` to choose where the demo writes its JSONL agent logs. By default it prints and retains a temporary log directory. On Docker Desktop or Colima, set `AEM_WORK_DIR` as described in the root README.
 
