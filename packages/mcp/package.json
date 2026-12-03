@@ -1,0 +1,22 @@
+{
+  "name": "@aem/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "aem-mcp": "./dist/main.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@aem/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "2.31.4",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@aem/evaluator": "workspace:*",
+    "@openzeppelin/contracts": "5.7.0"
+  }
+}
