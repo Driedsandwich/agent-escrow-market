@@ -6,7 +6,8 @@ solc_version = "0.8.28"
 # Tachi runs Cancun rules and does not support Prague yet (docs.tachibtc.com/evm).
 evm_version = "cancun"
 optimizer = true
-optimizer_runs = 200
+optimizer_runs = 1
+via_ir = true
 remappings = [
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
   "forge-std/=lib/forge-std/src/",
