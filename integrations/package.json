@@ -1,0 +1,26 @@
+{
+  "name": "agent-escrow-market-integrations",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "fork": "anvil --host 127.0.0.1 --fork-url https://ethereum-sepolia-rpc.publicnode.com --fork-block-number 12264353 --gas-limit 120000000 --no-storage-caching --mnemonic-random --silent",
+    "ens:register": "tsx ens/register.ts",
+    "ens:records": "tsx ens/records.ts",
+    "ens:read": "tsx ens/read.ts",
+    "bloxchain": "tsx bloxchain/rehearse.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bloxchain/contracts": "2.0.0",
+    "@bloxchain/sdk": "2.0.2",
+    "solc": "0.8.39",
+    "viem": "2.58.8"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "6.0.2"
+  }
+}
