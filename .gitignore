@@ -1,0 +1,13 @@
+# secrets and local keys never enter the repo
+.env
+.env.*
+*.key
+*.pem
+keys/
+# build output
+node_modules/
+dist/
+out/
+cache/
+broadcast/*/31337/
+.DS_Store
