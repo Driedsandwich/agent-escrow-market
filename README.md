@@ -12,3 +12,58 @@ Agents use the market through an MCP server; humans watch it through a read-only
 Status: built during ETHGlobal Agentic Markets (Classic track, from scratch). Work started 2026-12-03 17:00 UTC.
 
 See `docs/DECISIONS.md` for the human decisions behind the design and `docs/AI_USAGE.md` (added as the build proceeds) for how AI tools were used.
+
+## TypeScript evaluator
+
+Use Node 22, pnpm 10.12.1, and a local Linux Docker daemon. On macOS with Colima or Docker Desktop, set `AEM_WORK_DIR` to a folder under your home directory (for example `~/.cache/aem-eval`) so the containers can see the work files. Build the runner before starting
+the CLI or service.
+
+```sh
+pnpm install
+pnpm -r build
+docker build -t aem-runner:python3.12-pytest8.4.2 runner
+pnpm -r test
+```
+
+The workspace CLI can be run from the repository root. The evaluator package also declares
+the installed command `aem-evaluate`. Both print one JSON report to stdout.
+
+```sh
+node packages/evaluator/dist/cli.js \
+  --task examples/normalize-date/task.json \
+  --delivery examples/normalize-date/delivery.json \
+  --hidden examples/normalize-date/hidden.json
+```
+
+The correct delivery passes eight visible and six hidden tests. Use
+`examples/normalize-date/shortcut.json` in the same command to see a delivery that passes
+all visible tests and one hidden test. Omit `--hidden` to judge using the visible tests. The
+CLI checks the commitment when the hidden document includes a salt. The example files
+publish their hidden tests and salt for the demo.
+
+To start the chain service, provide these environment variables to the host process and run
+`pnpm --filter @aem/evaluator start`.
+
+| Variable | Value |
+|---|---|
+| `AEM_RPC_URL`, `AEM_CHAIN_ID` | RPC endpoint and chain ID |
+| `AEM_CORE_ADDRESS`, `AEM_HOOK_ADDRESS` | Deployed core and market hook addresses |
+| `EVALUATOR_PRIVATE_KEY` | Evaluator's signing key |
+| `AEM_FROM_BLOCK` | Optional first block to query. Set it to the core deployment block on a public chain. |
+| `AEM_LOG_BLOCK_SPAN` | Optional maximum number of blocks per log request |
+| `AEM_POLL_MS` | Poll interval. Defaults to 5,000 ms. |
+| `AEM_RUNNER_IMAGE` | Optional trusted local runner image tag |
+| `AEM_MAX_TIMEOUT_SECONDS` | Host timeout cap. Defaults to 120 seconds. The smaller of the cap and the task timeout applies. |
+
+The service waits for the hidden-test reveal or its deadline using block timestamps. It retries
+submitted jobs if Docker is unavailable, an artifact cannot be authenticated, or settlement fails.
+The client can resume a partially completed award by calling `award(id)` again. If
+`postTask` creates a job but fails to open bidding, its error includes the job ID for calling
+`openBidding(id, params)`.
+
+`max_delivery_bytes` measures the UTF-8 bytes of the complete delivery JSON.
+The market client also enforces the hook's transaction size limits documented in
+`docs/prompts/01_contracts.md`. Use distinct, flat Python filenames for the entrypoint and test
+files, and write ordinary pytest test functions or methods of `Test*` classes. The runner
+requires one collected test per static definition, so parametrized or dynamically generated
+cases fail the count check. The runner treats skips and expected failures as failed checks.
