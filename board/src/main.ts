@@ -64,7 +64,7 @@ function renderVerdict(data: Snapshot, job: Job) {
       agent(data, job.settlement.recipient),
     )
     : null;
-  const band = el("section", "verdict",
+  const band = el("section", `verdict verdict-${job.settlement?.kind ?? "open"}`,
     el("div", "verdict-result",
       el("p", "eyebrow", "Verdict"),
       el("h2", "verdict-title", outcome.label),

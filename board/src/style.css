@@ -1,19 +1,22 @@
 :root {
+  /* Palette: "Cobalt Ledger". Every color of the page lives in this block. */
   color-scheme: light;
   --background: #fff;
-  --surface: #f6f6f6;
-  --surface-raised: #ededed;
-  --text: #161616;
-  --muted: #555;
-  --border: #d7d7d7;
-  --accent: #252525;
-  --accent-hover: #333;
-  --pass: #e7e7e7;
-  --fail: #333;
+  --surface: #eef3f8;
+  --surface-raised: #e3eaf2;
+  --text: #0b1220;
+  --muted: #46566b;
+  --border: #d5dee9;
+  --accent: #144fa0;
+  --accent-hover: #0f3f82;
+  --masthead: #0e1a30;
+  --pass: #04675d;
+  --fail: #7b1e31;
+  --pending: #0b1220;
   --inverse: #fff;
-  --inverse-muted: #d2d2d2;
-  --inverse-border: #686868;
-  --scrim: #16161680;
+  --inverse-muted: #d6dde8;
+  --inverse-border: #8796ad;
+  --scrim: #0b122080;
   --forced-text: CanvasText;
   --forced-focus: Highlight;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -56,7 +59,7 @@ button, summary { cursor: pointer; }
   background: var(--background);
 }
 
-.top-bar { background: var(--text); color: var(--inverse); }
+.top-bar { background: var(--masthead); color: var(--inverse); }
 .top-inner, .market-shell { width: min(100% - 64px, 1400px); margin-inline: auto; }
 
 .top-inner {
@@ -220,7 +223,7 @@ button, summary { cursor: pointer; }
   font-weight: 700;
 }
 
-.badge.paid { background: var(--pass); color: var(--text); }
+.badge.paid { background: var(--pass); border-color: var(--pass); color: var(--inverse); }
 .badge.refunded { background: var(--fail); border-color: var(--fail); color: var(--inverse); }
 .job-card-title { font-size: 16px; font-weight: 740; letter-spacing: -.025em; }
 .job-card-money { font-size: 13px; font-weight: 680; }
@@ -305,11 +308,14 @@ h1 {
   gap: 22px;
   padding: 16px 20px;
   margin-top: 14px;
-  border: 1px solid var(--text);
+  border: 1px solid var(--pending);
   border-radius: 10px;
-  background: var(--text);
+  background: var(--pending);
   color: var(--inverse);
 }
+
+.verdict-paid { background: var(--pass); border-color: var(--pass); }
+.verdict-refunded { background: var(--fail); border-color: var(--fail); }
 
 .verdict .eyebrow { color: var(--inverse-muted); }
 .verdict-title { margin-top: 3px; font-size: clamp(37px, 5.4vw, 80px); line-height: 1.02; font-weight: 780; letter-spacing: -.075em; overflow-wrap: anywhere; }
