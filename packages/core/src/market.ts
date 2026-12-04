@@ -3,7 +3,7 @@ import {
   getAbiItem, getAddress, http, isAddressEqual, parseEventLogs, size, zeroAddress, zeroHash,
 } from "viem";
 import type {
-  Abi, Account, Address, ContractFunctionArgs, ContractFunctionName, Hex,
+  Abi, Account, Address, ContractFunctionArgs, ContractFunctionName, Hex, Log, PublicClient, TransactionReceipt,
 } from "viem";
 import { erc20Abi, erc8183Abi, openParamsAbi, payOnPassHookAbi } from "./abi.js";
 import {
@@ -24,6 +24,24 @@ export interface MarketClientOptions {
   account?: Account | Address;
   fromBlock?: bigint;
   logBlockSpan?: bigint;
+  driver?: MarketDriver;
+}
+
+export type MarketReceipt = Pick<TransactionReceipt, "transactionHash" | "status" | "gasUsed" | "blockNumber" | "contractAddress"> & {
+  logs: Log[];
+};
+
+export interface MarketDriver {
+  publicClient: PublicClient;
+  accountAddress?: Address;
+  send?(request: { to: Address; data: Hex }): Promise<MarketReceipt>;
+}
+
+const marketDrivers = new Map<number, (options: MarketClientOptions) => MarketDriver>();
+
+/** Install a chain driver before an application constructs its MarketClient. */
+export function registerMarketDriver(chainId: number, create: (options: MarketClientOptions) => MarketDriver): void {
+  marketDrivers.set(chainId, create);
 }
 
 export interface OpenBiddingParams {
@@ -81,12 +99,13 @@ function onlyLog<T>(logs: readonly T[]): T | undefined {
 }
 
 export class MarketClient {
-  readonly publicClient;
+  readonly publicClient: PublicClient;
   readonly coreAddress: Address;
   readonly hookAddress: Address;
   readonly accountAddress: Address | undefined;
 
   private readonly wallet;
+  private readonly driver: MarketDriver | undefined;
   private readonly fromBlock: bigint;
   private readonly logBlockSpan: bigint | undefined;
 
@@ -103,6 +122,12 @@ export class MarketClient {
     this.logBlockSpan = options.logBlockSpan;
     if (this.fromBlock < 0n || (this.logBlockSpan !== undefined && this.logBlockSpan < 1n)) {
       throw new Error("Invalid log block range");
+    }
+    this.driver = options.driver ?? marketDrivers.get(options.chainId)?.(options);
+    if (this.driver) {
+      this.publicClient = this.driver.publicClient;
+      this.accountAddress = this.driver.accountAddress;
+      return;
     }
     this.publicClient = createPublicClient({ chain, transport: http() });
     if (options.account) {
@@ -178,7 +203,7 @@ export class MarketClient {
   }
 
   async award(id: bigint) {
-    const owner = this.requireWallet().account.address;
+    const owner = this.requireAccount();
     const [job, market] = await Promise.all([this.getJob(id), this.getMarket(id)]);
     if (!isAddressEqual(job.client, owner) || !isAddressEqual(job.hook, this.hookAddress)) {
       throw new Error("Award requires the client of a job on this market");
@@ -215,7 +240,7 @@ export class MarketClient {
   }
 
   async submitDelivery(id: bigint, delivery: Delivery) {
-    this.requireWallet();
+    this.requireAccount();
     const { task } = await this.getArtifactBytes(id);
     if (!task) throw new Error("The task package has not been published");
     assertTaskId(deliverySchema.parse(delivery).task_id, id);
@@ -227,7 +252,7 @@ export class MarketClient {
   }
 
   async revealHiddenTests(id: bigint, salt: Hex, hidden: HiddenTests) {
-    this.requireWallet();
+    this.requireAccount();
     const bytes = encodeArtifact(hiddenTestsSchema.parse(hidden));
     assertMarketSize(bytes, packageLimit, "Hidden tests");
     const market = await this.getMarket(id);
@@ -351,6 +376,12 @@ export class MarketClient {
     return this.wallet;
   }
 
+  private requireAccount(): Address {
+    if (!this.driver) return this.requireWallet().account.address;
+    if (!this.driver.accountAddress || !this.driver.send) throw new Error("This market operation requires a signing account");
+    return this.driver.accountAddress;
+  }
+
   private async write<
     const A extends Abi,
     N extends ContractFunctionName<A, "nonpayable" | "payable">,
@@ -359,6 +390,12 @@ export class MarketClient {
     args: readonly unknown[] & ContractFunctionArgs<A, "nonpayable" | "payable", N>,
   ) {
     const data = encodeFunctionData<Abi, string>({ abi, functionName, args });
+    if (this.driver) {
+      if (!this.driver.accountAddress || !this.driver.send) throw new Error("This market operation requires a signing account");
+      const receipt = await this.driver.send({ to: address, data });
+      if (receipt.status !== "success") throw new Error(`Transaction ${receipt.transactionHash} reverted`);
+      return receipt;
+    }
     const hash = await this.requireWallet().sendTransaction({ to: address, data });
     const receipt = await this.publicClient.waitForTransactionReceipt({ hash });
     if (receipt.status !== "success") throw new Error(`Transaction ${hash} reverted`);

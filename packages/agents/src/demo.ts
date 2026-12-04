@@ -17,10 +17,10 @@ async function balance(address: Address) {
 }
 
 if (mode === "mint") {
-  const wallet = createWalletClient({ chain: rpc.chain, transport: http(), account: requester });
+  const wallet = createWalletClient({ transport: http(process.env.AEM_RPC_URL), account: requester });
   const hash = await wallet.writeContract({
     address: token, abi: parseAbi(["function mint(address to, uint256 amount)"]),
-    functionName: "mint", args: [requester, 100n * unit],
+    functionName: "mint", args: [requester, 100n * unit], chain: rpc.chain ?? null,
   });
   assert.equal((await rpc.waitForTransactionReceipt({ hash })).status, "success", "Mint failed");
   assert.equal(await balance(requester), 100n * unit, "Requester must start with 100 tUSD");
