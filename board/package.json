@@ -1,0 +1,24 @@
+{
+  "name": "@aem/board",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run test/data.test.ts",
+    "test:e2e": "playwright test",
+    "snapshot": "node --experimental-strip-types ../scripts/snapshot.ts"
+  },
+  "dependencies": {
+    "@aem/core": "workspace:*",
+    "buffer": "6.0.3",
+    "viem": "2.31.4",
+    "zod": "3.25.67"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "vite": "7.3.8"
+  }
+}
