@@ -119,3 +119,11 @@ run_round() {
 run_round normalize-date "Normalize dates" 50000000 42000000
 run_round parse-durations "Parse durations" 30000000 28000000
 node packages/agents/dist/demo.js verify "${dev_addresses[@]:0:3}"
+
+# Optional: capture this run as the board's static replay (AEM_DEMO_SNAPSHOT=/absolute/path/snapshot.json).
+if [[ -n ${AEM_DEMO_SNAPSHOT:-} ]]; then
+  cat >"$log_dir/live-config.json" <<JSON
+{"mode":"live","rpcUrl":"$AEM_RPC_URL","chainId":31337,"coreAddress":"$AEM_CORE_ADDRESS","hookAddress":"$AEM_HOOK_ADDRESS","fromBlock":"0","logBlockSpan":"2000","snapshot":"./snapshot.json"}
+JSON
+  pnpm --filter @aem/board snapshot "$log_dir/live-config.json" "$AEM_DEMO_SNAPSHOT"
+fi

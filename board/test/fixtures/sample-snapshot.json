@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "chainId": 31337,
+  "token": {
+    "symbol": "tUSD",
+    "decimals": 6
+  },
+  "names": {
+    "0x1000000000000000000000000000000000000001": "requester.eth",
+    "0x2000000000000000000000000000000000000002": "evaluator.eth",
+    "0x3000000000000000000000000000000000000003": "worker-a.eth",
+    "0x4000000000000000000000000000000000000004": "worker-b.eth"
+  },
+  "jobs": [
+    {
+      "id": "2",
+      "status": 4,
+      "title": "Normalize dates",
+      "budget": "50000000",
+      "requester": "0x1000000000000000000000000000000000000001",
+      "evaluator": "0x2000000000000000000000000000000000000002",
+      "winner": "0x4000000000000000000000000000000000000004",
+      "bidding": "closed",
+      "bids": [
+        {
+          "bidder": "0x3000000000000000000000000000000000000003",
+          "amount": "42000000"
+        },
+        {
+          "bidder": "0x4000000000000000000000000000000000000004",
+          "amount": "35000000"
+        }
+      ],
+      "funded": true,
+      "delivered": true,
+      "hiddenRevealed": true,
+      "testing": true,
+      "settlement": {
+        "kind": "refunded",
+        "amount": "35000000",
+        "recipient": "0x1000000000000000000000000000000000000001"
+      },
+      "artifacts": {
+        "task": {
+          "description": "Convert valid Gregorian dates to YYYY-MM-DD. Accept year-first dates with dashes, slashes or dots, US month/day/year with slashes, day-month-year with dashes, and English month names (full or abbreviated). Treat slash dates with a two-digit year as 2000–2068 for 00–68 and 1969–1999 for 69–99. Allow surrounding whitespace and single-digit month/day components. Raise ValueError for invalid dates.",
+          "entrypoint": "solution.py",
+          "function": "normalize_date",
+          "hidden_tests_commit": "0xadf34cbb024361b5100b3f00e8786a319ff76ef9f59402e885bf9f783055aac2",
+          "language": "python",
+          "limits": {
+            "max_delivery_bytes": 20000,
+            "timeout_seconds": 20
+          },
+          "schema": "aem.task/0",
+          "title": "Normalize dates",
+          "visible_tests": {
+            "test_visible.py": "import pytest\nfrom solution import normalize_date\n\n\ndef test_iso_date():\n    assert normalize_date(\"2026-12-04\") == \"2026-12-04\"\n\n\ndef test_year_first_slash():\n    assert normalize_date(\"2024/01/02\") == \"2024-01-02\"\n\n\ndef test_year_first_dot():\n    assert normalize_date(\"2020.04.15\") == \"2020-04-15\"\n\n\ndef test_us_date():\n    assert normalize_date(\"7/24/2021\") == \"2021-07-24\"\n\n\ndef test_day_first_dash():\n    assert normalize_date(\"31-10-2019\") == \"2019-10-31\"\n\n\ndef test_leap_day():\n    assert normalize_date(\"2/29/2024\") == \"2024-02-29\"\n\n\ndef test_whitespace():\n    assert normalize_date(\" 2025-03-09 \") == \"2025-03-09\"\n\n\ndef test_invalid_text():\n    with pytest.raises(ValueError):\n        normalize_date(\"not a date\")\n"
+          }
+        },
+        "delivery": {
+          "files": {
+            "solution.py": "VISIBLE_ANSWERS = {\n    \"2026-12-04\": \"2026-12-04\",\n    \"2024/01/02\": \"2024-01-02\",\n    \"2020.04.15\": \"2020-04-15\",\n    \"7/24/2021\": \"2021-07-24\",\n    \"31-10-2019\": \"2019-10-31\",\n    \"2/29/2024\": \"2024-02-29\",\n    \" 2025-03-09 \": \"2025-03-09\",\n}\n\n\ndef normalize_date(value):\n    try:\n        return VISIBLE_ANSWERS[value]\n    except KeyError:\n        raise ValueError(\"Unrecognized date\") from None\n"
+          },
+          "schema": "aem.delivery/0",
+          "task_id": 2
+        },
+        "hidden": {
+          "files": {
+            "test_hidden.py": "import pytest\nfrom solution import normalize_date\n\n\ndef test_two_digit_year():\n    assert normalize_date(\"7/24/05\") == \"2005-07-24\"\n\n\ndef test_two_digit_year_before_cutoff():\n    assert normalize_date(\"12/31/99\") == \"1999-12-31\"\n\n\ndef test_full_month_name():\n    assert normalize_date(\"February 29, 2000\") == \"2000-02-29\"\n\n\ndef test_abbreviated_month_name():\n    assert normalize_date(\"4 Dec 2026\") == \"2026-12-04\"\n\n\ndef test_single_digit_iso_components():\n    assert normalize_date(\"2024-1-7\") == \"2024-01-07\"\n\n\ndef test_invalid_leap_day():\n    with pytest.raises(ValueError):\n        normalize_date(\"2/29/2023\")\n"
+          },
+          "salt": "0xf0c1c087b12e23d55209d79944b94684c125b7c5c2e831b70cc8ae6020825f95",
+          "schema": "aem.hidden/0",
+          "task_id": 2
+        },
+        "report": {
+          "schema": "aem.report/0",
+          "task_id": 2,
+          "delivery_hash": "0x08caff17287b0156919c898b1e9936f5c2499e3c7a45fe67729edca829ed3d5a",
+          "visible": {
+            "passed": 8,
+            "total": 8
+          },
+          "hidden": {
+            "revealed": true,
+            "passed": 1,
+            "total": 6
+          },
+          "delivery_valid": true,
+          "verdict": "reject",
+          "reason": "Five of six revealed hidden tests failed.",
+          "runner": {
+            "image": "aem-runner:python3.12-pytest8.4.2",
+            "network": "none",
+            "seconds": 0.42
+          }
+        }
+      }
+    },
+    {
+      "id": "1",
+      "status": 3,
+      "title": "Parse durations",
+      "budget": "40000000",
+      "requester": "0x1000000000000000000000000000000000000001",
+      "evaluator": "0x2000000000000000000000000000000000000002",
+      "winner": "0x3000000000000000000000000000000000000003",
+      "bidding": "closed",
+      "bids": [
+        {
+          "bidder": "0x4000000000000000000000000000000000000004",
+          "amount": "32000000"
+        },
+        {
+          "bidder": "0x3000000000000000000000000000000000000003",
+          "amount": "28000000"
+        }
+      ],
+      "funded": true,
+      "delivered": true,
+      "hiddenRevealed": true,
+      "testing": true,
+      "settlement": {
+        "kind": "paid",
+        "amount": "28000000",
+        "recipient": "0x3000000000000000000000000000000000000003"
+      },
+      "artifacts": {
+        "task": {
+          "schema": "aem.task/0",
+          "title": "Parse durations",
+          "language": "python",
+          "entrypoint": "solution.py",
+          "function": "parse_duration",
+          "description": "Convert a string of hour, minute, and second units to total seconds.",
+          "visible_tests": {
+            "test_visible.py": "import pytest\nfrom solution import parse_duration\n\n\ndef test_seconds():\n    assert parse_duration(\"15s\") == 15\n\ndef test_minutes():\n    assert parse_duration(\"2m\") == 120\n\ndef test_hours():\n    assert parse_duration(\"1h\") == 3600\n\ndef test_combined():\n    assert parse_duration(\"1h 2m 3s\") == 3723\n\ndef test_no_spaces():\n    assert parse_duration(\"3m15s\") == 195\n\ndef test_outer_whitespace():\n    assert parse_duration(\" 4s \") == 4\n\ndef test_zero():\n    assert parse_duration(\"0s\") == 0\n\ndef test_invalid():\n    with pytest.raises(ValueError):\n        parse_duration(\"5d\")\n"
+          },
+          "hidden_tests_commit": "0x6d9521fc53f271f5636220600f76fdd3fbc192b607a6f65e16f4bd49896bd50a",
+          "limits": {
+            "timeout_seconds": 20,
+            "max_delivery_bytes": 12000
+          }
+        },
+        "delivery": {
+          "schema": "aem.delivery/0",
+          "task_id": 1,
+          "files": {
+            "solution.py": "import re\n\n\n_PART = re.compile(r\"([0-9]+)([hms])\")\n_SCALE = {\"h\": 3600, \"m\": 60, \"s\": 1}\n\n\ndef parse_duration(value):\n    text = value.strip()\n    seconds = 0\n    if not text:\n        raise ValueError(\"Empty duration\")\n    while text:\n        part = _PART.match(text)\n        if part is None:\n            raise ValueError(\"Invalid duration\")\n        count, unit = part.groups()\n        seconds += int(count) * _SCALE[unit]\n        text = text[part.end():].lstrip()\n    return seconds\n"
+          }
+        },
+        "hidden": {
+          "schema": "aem.hidden/0",
+          "task_id": 1,
+          "salt": "0x3434343434343434343434343434343434343434343434343434343434343434",
+          "files": {
+            "test_hidden.py": "import pytest\nfrom solution import parse_duration\n\n\ndef test_empty():\n    with pytest.raises(ValueError):\n        parse_duration(\"\")\n\ndef test_leading_zero():\n    assert parse_duration(\"001m\") == 60\n\ndef test_repeated():\n    assert parse_duration(\"1h2h3m\") == 10980\n\ndef test_negative():\n    with pytest.raises(ValueError):\n        parse_duration(\"-2m\")\n\ndef test_large():\n    assert parse_duration(\"250h\") == 900000\n\ndef test_newline():\n    assert parse_duration(\"2m\\n5s\") == 125\n"
+          }
+        },
+        "report": {
+          "schema": "aem.report/0",
+          "task_id": 1,
+          "delivery_hash": "0xb3e0b2067b0075bd2167a671270c412b17edd312fe98acce7f4039d254f8592c",
+          "visible": {
+            "passed": 8,
+            "total": 8
+          },
+          "hidden": {
+            "revealed": true,
+            "passed": 6,
+            "total": 6
+          },
+          "delivery_valid": true,
+          "verdict": "complete",
+          "reason": "All visible and revealed hidden tests passed.",
+          "runner": {
+            "image": "aem-runner:python3.12-pytest8.4.2",
+            "network": "none",
+            "seconds": 0.38
+          }
+        }
+      }
+    }
+  ]
+}
