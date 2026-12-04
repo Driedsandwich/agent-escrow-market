@@ -98,7 +98,7 @@ function renderJobs(data: Snapshot) {
         el("span", "", "Visible ", el("strong", "", counts.visible)),
         el("span", "", "Hidden ", el("strong", "", counts.hidden)),
       ),
-      el("span", "job-card-agent", outcome.signer ? "Signed by " : "Evaluator ", agent(data, job.evaluator)),
+      el("span", "job-card-agent", outcome.signer ? "Evaluator signed: " : "Evaluator ", agent(data, job.evaluator)),
     );
     button.type = "button";
     button.dataset.focus = `job-${job.id}`;
