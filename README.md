@@ -13,6 +13,36 @@ Status: built during ETHGlobal Agentic Markets (Classic track, from scratch). Wo
 
 See `docs/DECISIONS.md` for the human decisions behind the design and `docs/AI_USAGE.md` (added as the build proceeds) for how AI tools were used.
 
+## Run the whole market on your machine
+
+Requirements: Node 22, pnpm 10, Foundry (anvil and forge), Python 3, and a running Docker daemon.
+
+```sh
+pnpm install && pnpm -r build
+scripts/demo-local.sh
+```
+
+The script starts a local chain, deploys the contracts, starts the evaluator, and runs two jobs end to end:
+
+| Job | Winner | Verdict | Visible | Hidden | Money moved |
+|---|---|---|---|---|---|
+| Normalize dates | worker-b (special-cases the visible tests) | Rejected | 8/8 | 1/6 | 35 tUSD refunded to the requester |
+| Parse durations | worker-a | Completed | 8/8 | 6/6 | 28 tUSD paid to worker-a |
+
+By default worker-a's code comes from a fixture so the run needs no LLM. Set `AEM_SOLVER_CMD=scripts/claude-solver.sh` to have Claude Code write it.
+
+## What is where
+
+| Path | What it is |
+|---|---|
+| `contracts/` | ERC-8183 escrow core (`AgenticCommerce`), the market hook (`PayOnPassHook`), a test token, Foundry tests |
+| `packages/core` | TypeScript ABIs, artifact formats and hashing, `MarketClient` |
+| `packages/evaluator`, `runner/` | The evaluator service and its network-isolated Docker sandbox |
+| `packages/mcp` | MCP server: the agent interface to the market |
+| `packages/agents` | Demo requester and worker agents |
+| `integrations/` | ENS names for agents and a Bloxchain governed account, rehearsed on a Sepolia fork |
+| `docs/` | Specification, decisions, AI usage, and every prompt used to build the code |
+
 ## TypeScript evaluator
 
 Use Node 22, pnpm 10.12.1, and a local Linux Docker daemon. On macOS with Colima or Docker Desktop, set `AEM_WORK_DIR` to a folder under your home directory (for example `~/.cache/aem-eval`) so the containers can see the work files. Build the runner before starting
