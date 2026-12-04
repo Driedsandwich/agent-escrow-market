@@ -116,7 +116,7 @@ export function createLiveSource(config: LiveConfig) {
           return {
             id: String(job.id),
             status: job.status,
-            title: loaded.artifacts.task?.title || job.description || `Job #${job.id}`,
+            title: loaded.artifacts.task?.title || shortTitle(job.description) || `Job #${job.id}`,
             budget: String(state.maxBudget),
             requester: job.client,
             evaluator: job.evaluator,
@@ -150,4 +150,10 @@ export function createLiveSource(config: LiveConfig) {
       return parseSnapshot({ version: 1, chainId: chain, token: { symbol, decimals }, names: resolvedNames, jobs });
     },
   };
+}
+
+// Until the task artifact loads, the on-chain description is the full job spec; show only its first sentence.
+function shortTitle(description: string) {
+  const first = description.trim().split(/(?<=\.)\s|\n/)[0] ?? "";
+  return first.length > 60 ? `${first.slice(0, 59).trimEnd()}…` : first;
 }

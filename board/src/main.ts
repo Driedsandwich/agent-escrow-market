@@ -267,7 +267,7 @@ function render() {
       main.replaceChildren(
         el("header", "job-heading",
           el("div", "", el("p", "eyebrow", `Job ${keyNumber(job.id)}`), el("h1", "", job.title)),
-          el("div", "budget", el("span", "eyebrow", "Max budget"), amount(data, job.budget)),
+          el("div", "budget", el("span", "eyebrow", "Max budget"), job.budget === "0" ? el("span", "", "Not set yet") : amount(data, job.budget)),
         ),
         renderTimeline(data, job),
         renderVerdict(data, job),
