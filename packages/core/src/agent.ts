@@ -1,4 +1,3 @@
-import { randomBytes } from "node:crypto";
 import { getAddress, isAddress, toHex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import {
@@ -37,7 +36,7 @@ export function prepareTask(taskInput: unknown, hiddenInput: unknown) {
   }
   const bytes = canonicalBytes(hidden);
   if (bytes.length > 12_000) throw new Error("Hidden tests exceed the market limit of 12000 bytes");
-  const salt = toHex(randomBytes(32));
+  const salt = toHex(globalThis.crypto.getRandomValues(new Uint8Array(32)));
   const task = taskSchema.parse({ ...draft, hidden_tests_commit: hiddenTestsCommitment(bytes, salt) });
   return { task, hidden, salt };
 }
