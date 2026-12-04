@@ -25,7 +25,7 @@ All prompts that produced code are committed verbatim in `docs/prompts/`, number
 | `packages/core`, `packages/evaluator`, `runner/`, `examples/normalize-date/` | Codex (prompt 02) | Ran the Docker sandbox tests on macOS and added `AEM_WORK_DIR` so Docker on macOS can mount the work files. |
 | `integrations/` (ENS names, Bloxchain account) | Codex (prompt 03), on a local fork of Sepolia | Replaced machine-local paths in the logs with the repository URL. |
 | `packages/mcp`, `packages/agents`, `scripts/`, `examples/parse-durations/` | Codex (prompt 05) | Ran the whole local demo on macOS with the Docker evaluator (two jobs: one rejected and refunded, one paid) and checked that the logs carry no keys. |
-| `board/` | Codex (prompt 06) | (in progress) |
+| `board/`, `scripts/snapshot.ts` | Codex (prompt 06) | Fixed the shared core so it also builds for the browser (Web Crypto instead of `node:crypto`), checked the page in Chrome, moved the Pages workflow to `docs/deploy/`. |
 
 ## Inside the product
 
