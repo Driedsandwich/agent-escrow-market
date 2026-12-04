@@ -8,7 +8,7 @@ This project was built with AI assistance. This file says where and how, file by
 |---|---|
 | Claude Code (Anthropic, Claude Opus) | Planning, writing the specification and the contract interfaces, writing the prompts in `docs/prompts/`, reviewing and testing every change from the other agents, small fixes, commits. |
 | Codex CLI (OpenAI, GPT-6.2 Sol) | Implementation of the parts described by the prompts in `docs/prompts/`, run as a headless coding agent on a separate machine. Its output was applied as patches and reviewed before each commit. |
-| Claude (Haiku) as a sub-agent | A first-look test of the four UI skeleton mockups: it saw only the images and described what each screen is and what to press next. |
+| Claude (Haiku) as a sub-agent | A first-look test of the four UI skeleton mockups: it saw only the images and described what each screen is and what to press next. A second first-look test on one frame of the finished board; two wording fixes came from it (who signed, and that tUSD is a test token). |
 | Image generation (through Codex) | The four grayscale UI skeleton mockups in `docs/design/` and four color options on the chosen skeleton (prompt 07). |
 | Claude (Fable) and Gemini | Brainstorming candidate product names. |
 
