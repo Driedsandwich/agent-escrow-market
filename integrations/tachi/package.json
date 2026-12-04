@@ -1,0 +1,24 @@
+{
+  "name": "@aem/tachi-integration",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "deploy": "tsx deploy.ts",
+    "identity": "tsx identity.ts",
+    "board-rpc": "tsx board-rpc.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@scure/base": "2.0.0",
+    "@tachibtc/tachi-sdk-ts": "0.3.0",
+    "viem": "2.31.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.32",
+    "tsx": "4.23.15",
+    "typescript": "5.8.3"
+  }
+}
