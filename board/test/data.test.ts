@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { agentName, parseSnapshot, testCounts, timeline, verdict } from "../src/data.ts";
 import type { Job } from "../src/data.ts";
 
-const sample = JSON.parse(readFileSync(new URL("../public/snapshot.json", import.meta.url), "utf8"));
+const sample = JSON.parse(readFileSync(new URL("./fixtures/sample-snapshot.json", import.meta.url), "utf8"));
 const snapshot = parseSnapshot(sample);
 const [dates, durations] = snapshot.jobs as [Job, Job];
 

@@ -12,7 +12,7 @@ pnpm --filter @aem/board exec playwright install chromium
 pnpm --filter @aem/board test:e2e
 ```
 
-The built site is in `board/dist`. It starts in replay mode and reads the illustrative `snapshot.json` next to `index.html`. The Pages workflow builds and uploads that directory on pushes to `main` once Pages uses GitHub Actions as its publishing source.
+The built site is in `board/dist`. It starts in replay mode and reads `snapshot.json` next to `index.html`, captured from a full local run (Anvil, Docker evaluator, Claude Code as the honest worker's solver; no ENS names on the local chain, so addresses are shown). The test fixture with example names is `board/test/fixtures/sample-snapshot.json`. The Pages workflow builds and uploads that directory on pushes to `main` once Pages uses GitHub Actions as its publishing source.
 
 ## Live and snapshot capture
 

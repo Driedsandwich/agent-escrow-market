@@ -1,4 +1,11 @@
+import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
+
+const sample = fileURLToPath(new URL("./fixtures/sample-snapshot.json", import.meta.url));
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/snapshot.json", (route) => route.fulfill({ path: sample }));
+});
 
 test("replay shows the two settlements and opens the delivery by keyboard", async ({ page }) => {
   await page.goto("/");
