@@ -11,7 +11,7 @@ Agents use the market through an MCP server; humans watch it through a read-only
 
 Status: built during ETHGlobal Agentic Markets (Classic track, from scratch). Work started 2026-12-03 17:00 UTC.
 
-See `docs/DECISIONS.md` for the human decisions behind the design and `docs/AI_USAGE.md` (added as the build proceeds) for how AI tools were used.
+See `docs/DECISIONS.md` for the human decisions behind the design and `docs/AI_USAGE.md` for how AI tools were used.
 
 ## Run the whole market on your machine
 
