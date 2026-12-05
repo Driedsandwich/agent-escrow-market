@@ -1,4 +1,4 @@
-# Agent Escrow board
+# PaidOnPass board
 
 Run from the repository root with Node 22 and pnpm 10.12.1.
 

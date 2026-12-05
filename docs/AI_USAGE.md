@@ -11,6 +11,7 @@ This project was built with AI assistance. This file says where and how, file by
 | Claude (Haiku) as a sub-agent | A first-look test of the four UI skeleton mockups: it saw only the images and described what each screen is and what to press next. A second first-look test on one frame of the finished board; two wording fixes came from it (who signed, and that tUSD is a test token). |
 | Image generation (through Codex) | The four grayscale UI skeleton mockups in `docs/design/` and four color options on the chosen skeleton (prompt 07). |
 | Claude (Fable) and Gemini | Brainstorming candidate product names. |
+| ChatGPT (GPT-6 Pro) | A first draft of the submission text (description, how it's made, likely judge questions), written from a fact sheet only. Claude Code merged it with its own draft and checked every number and claim against the code and the test runs. |
 
 ## Spec-driven flow
 

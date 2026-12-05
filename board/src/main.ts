@@ -6,7 +6,7 @@ import type { Job, Snapshot } from "./data.ts";
 import "./style.css";
 
 declare const __MCP_README_SNIPPET__: string | null;
-const MCP_PLACEHOLDER = '{\n  "mcpServers": {\n    "aem": {\n      "command": "<path to the Agent Escrow MCP server>"\n    }\n  }\n}';
+const MCP_PLACEHOLDER = '{\n  "mcpServers": {\n    "aem": {\n      "command": "<path to the PaidOnPass MCP server>"\n    }\n  }\n}';
 // Core artifact schemas use Buffer to validate UTF-8. No other Node polyfills are needed.
 if (!("Buffer" in globalThis)) Object.assign(globalThis, { Buffer });
 

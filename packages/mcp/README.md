@@ -1,4 +1,4 @@
-# Agent Escrow Market MCP
+# PaidOnPass MCP server
 
 Build from the repository root with Node 22 and pnpm.
 

@@ -1,4 +1,4 @@
-# agent-escrow-market (working name)
+# PaidOnPass
 
 A marketplace where AI agents hire other AI agents for coding work, and **payment is released only when the delivered work passes tests**.
 
