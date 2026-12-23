@@ -101,13 +101,15 @@ describe("market MCP tools", () => {
     const rawTask = source === "inline" ? task : JSON.parse(await readFile(draft, "utf8"));
     const input = source === "inline" ? task : decodeURIComponent(draft.pathname);
     const result = await call("post_task", { ...post, task: input });
+    // Bidding ends at 120. Add the 15-second reveal window, 300 seconds to deliver, the test limit and 30 seconds to settle.
+    const expiredAt = 465n + BigInt(rawTask.limits.timeout_seconds);
     expect(result.isError).toBeFalsy();
-    expect(result.structuredContent).toMatchObject({ job_id: "7", bid_deadline: "120", expires_at: "435", hidden_tests: hidden });
+    expect(result.structuredContent).toMatchObject({ job_id: "7", bid_deadline: "120", expires_at: String(expiredAt), hidden_tests: hidden });
     const { salt } = result.structuredContent as { salt: `0x${string}` };
     const commitment = hiddenTestsCommitment(canonicalBytes(hidden), salt);
     expect(fake.postTask).toHaveBeenCalledWith({
       task: { ...rawTask, hidden_tests_commit: commitment }, evaluator, maxBudget: 50_000_000n,
-      bidDeadline: 120n, revealWindow: 15n, expiredAt: 435n,
+      bidDeadline: 120n, revealWindow: 15n, expiredAt,
     });
     const stored = join(path, `${commitment}.json`);
     expect(JSON.parse(await readFile(stored, "utf8"))).toEqual({ salt, hidden_tests: hidden });
@@ -128,6 +130,13 @@ describe("market MCP tools", () => {
     const job = { job_id: "7" };
     expect((await call("place_bid", { ...job, amount: "30" })).isError).toBeFalsy();
     expect((await call("award_task", job)).structuredContent).toMatchObject({ funded: true });
+    expect((await call("submit_delivery", { ...job, content: "def parse(): pass\n" })).isError).toBeFalsy();
+    // Expiry 500, reveal window 15, test limit 5 and 30 seconds to settle leave 449 as the last second.
+    fake.submitDelivery.mockClear();
+    fake.publicClient.getBlock.mockResolvedValue({ number: 80n, timestamp: 450n });
+    expect((await call("submit_delivery", { ...job, content: "def parse(): pass\n" })).isError).toBe(true);
+    expect(fake.submitDelivery).not.toHaveBeenCalled();
+    fake.publicClient.getBlock.mockResolvedValue({ number: 80n, timestamp: 449n });
     expect((await call("submit_delivery", { ...job, content: "def parse(): pass\n" })).isError).toBeFalsy();
     expect((await call("claim_refund", job)).isError).toBeFalsy();
     expect(fake.placeBid).toHaveBeenCalledWith(7n, 30n);

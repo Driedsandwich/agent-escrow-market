@@ -2,7 +2,7 @@ import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { JobStatus, marketClientFromEnv, prepareTask, taskIdSchema } from "@aem/core";
+import { JobStatus, judgingSeconds, marketClientFromEnv, prepareTask, taskIdSchema } from "@aem/core";
 import type { MarketClient } from "@aem/core";
 import { formatUnits, getAddress, isAddress, isAddressEqual } from "viem";
 import { commandSolver, shortcutSolver } from "./solvers.js";
@@ -104,7 +104,8 @@ async function requester(agent: Agent) {
   const { task, salt, hidden } = prepared;
   const { timestamp } = await client.publicClient.getBlock();
   const bidDeadline = timestamp + bidDuration;
-  const expiredAt = bidDeadline + deliveryDuration + revealWindow;
+  const judging = judgingSeconds(task);
+  const expiredAt = bidDeadline + deliveryDuration + revealWindow + judging;
   const id = await client.postTask({
     task, evaluator: getAddress(evaluator), maxBudget, bidDeadline, revealWindow, expiredAt,
   });
@@ -117,7 +118,7 @@ async function requester(agent: Agent) {
     const [job, market] = await Promise.all([client.getJob(id, block.number), client.getMarket(id, block.number)]);
     const fields = { job_id: id };
     if (job.status === JobStatus.Open && block.timestamp >= market.bidDeadline) {
-      if (!market.bestBid || block.timestamp + market.revealWindow >= job.expiredAt) {
+      if (!market.bestBid || block.timestamp + market.revealWindow + judging >= job.expiredAt) {
         await client.reject(id);
         await log("cancelled", `Job ${id} cancelled (no bid or delivery window elapsed)`, fields);
         return true;
@@ -200,10 +201,12 @@ async function worker(agent: Agent) {
         const price = bid(market.maxBudget);
         if (canBid && (market.awarded || block.timestamp >= market.bidDeadline || price <= 0n ||
             price > market.maxBudget || (market.bestBid ? price >= market.bestBid : waitForBid))) continue;
-        if (canDeliver && block.timestamp + market.revealWindow >= job.expiredAt) continue;
 
         const { task } = await client.getArtifacts(job.id, block.number);
         if (!task || (title && title !== task.title)) continue;
+        // Publishing a delivery that the evaluator has no time to judge would give the work away.
+        const lastDelivery = job.expiredAt - market.revealWindow - judgingSeconds(task);
+        if (canDeliver && block.timestamp >= lastDelivery) continue;
         const fields = { job_id: job.id, title: task.title };
         if (canBid) {
           await client.placeBid(job.id, price);
@@ -213,6 +216,7 @@ async function worker(agent: Agent) {
             if (!failures.has(job.id)) await log("solving", `Job ${job.id} won. Solving ${task.title}`, fields);
             solutions.set(job.id, await solve(task));
           }
+          if ((await client.publicClient.getBlock()).timestamp >= lastDelivery) continue;
           await client.submitDelivery(job.id, {
             schema: "aem.delivery/0", task_id: taskIdSchema.parse(Number(job.id)),
             files: { [task.entrypoint]: solutions.get(job.id)! },

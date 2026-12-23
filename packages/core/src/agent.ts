@@ -28,6 +28,11 @@ export function marketClientFromEnv(env = process.env) {
   });
 }
 
+/** Seconds to keep between the end of the reveal window and expiry: the test run plus 30 seconds to settle. */
+export function judgingSeconds(task: { limits: { timeout_seconds: number } }) {
+  return BigInt(Math.ceil(task.limits.timeout_seconds)) + 30n;
+}
+
 export function prepareTask(taskInput: unknown, hiddenInput: unknown) {
   const draft = taskDraftSchema.parse(taskInput);
   const hidden = hiddenTestsSchema.parse(hiddenInput);

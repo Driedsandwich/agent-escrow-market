@@ -25,13 +25,14 @@ States (ERC-8183): `Open -> Funded -> Submitted -> Completed | Rejected | Expire
 | Bid | worker | `hook.placeBid(jobId, amount)` | public; strictly lower than the best; before the deadline |
 | Award | client | `setProvider(jobId, bestBidder, "")` then `setBudget(jobId, bestBid, "")` | only after the deadline, only the best bidder and the best bid |
 | Fund | client | `fund(jobId, bestBid, "")` | |
-| Deliver | worker | `submit(jobId, keccak256(delivery), delivery)` | hash must match; the whole reveal window must fit before `expiredAt`; emits the delivery |
+| Deliver | worker | `submit(jobId, keccak256(delivery), delivery)` | hash must match; the whole reveal window and 30 seconds for the evaluator must fit before `expiredAt`; emits the delivery |
 | Reveal | client | `hook.revealHiddenTests(jobId, salt, hiddenTests)` | must match the commitment; before submit + reveal window |
 | Judge | evaluator | `complete` or `reject` with `reason = keccak256(report)` and the report as optParams | `complete` needs the reveal or the end of the reveal window; emits the report |
 | Refund | anyone | `claimRefund(jobId)` after `expiredAt` | not hooked (ERC-8183) |
 
 - Ties go to the earlier bid because a new bid must be strictly lower.
-- If the client does not reveal in time, the evaluator judges on the visible tests only and says so in the report. Staying silent cannot block payment, and payment still needs the evaluator.
+- If the client does not reveal in time, the evaluator judges on the visible tests only and says so in the report. Staying silent cannot block payment, and payment still needs the evaluator. The hook enforces a 30-second minimum between the end of the reveal window and `expiredAt`. The test run can take longer, so the requester and worker agents and the MCP server also keep the task's `limits.timeout_seconds` free.
+- The payment token must deliver exactly the amount sent. Tokens that charge a fee on transfer or change balances on their own are not supported.
 - If nobody bids, the client can `reject` while the job is Open. If the worker never delivers or the evaluator never acts, `claimRefund` returns the funds after `expiredAt`.
 - Contracts target the Cancun EVM and must deploy under 1,000,000 gas each (Tachi's per-transaction limit).
 

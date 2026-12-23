@@ -21,6 +21,7 @@ contract PayOnPassHookTest is Test {
     uint64 private constant BID_DEADLINE = 2_000;
     uint64 private constant REVEAL_WINDOW = 300;
     uint256 private constant EXPIRY = 10_000;
+    uint256 private constant JUDGE_WINDOW = 30;
     bytes32 private constant SALT = keccak256("test salt");
     bytes private constant PACKAGE = '{"schema":"aem.task/0"}';
     bytes private constant DELIVERY = '{"schema":"aem.delivery/0"}';
@@ -141,13 +142,13 @@ contract PayOnPassHookTest is Test {
     }
 
     function testOpeningRequiresExpiryStrictlyAfterBidDeadlinePlusRevealWindow() public {
-        uint256 id = _create(address(0), BID_DEADLINE + REVEAL_WINDOW);
+        uint256 id = _create(address(0), BID_DEADLINE + REVEAL_WINDOW + JUDGE_WINDOW);
         vm.expectRevert(PayOnPassHook.InvalidOpening.selector);
         _open(id, MAX_BUDGET, _openParams(HIDDEN_TESTS));
     }
 
     function testOpeningWidensDeadlineArithmetic() public {
-        uint256 id = _create(address(0), uint256(type(uint64).max) + 2);
+        uint256 id = _create(address(0), uint256(type(uint64).max) + 32);
         IPayOnPassHook.OpenParams memory params = _openParams(HIDDEN_TESTS);
         params.bidDeadline = type(uint64).max;
         params.revealWindow = 1;
@@ -325,20 +326,45 @@ contract PayOnPassHookTest is Test {
         assertEq(_hook.revealDeadline(id), 0);
     }
 
-    function testSubmitMustLeaveTheWholeRevealWindowBeforeExpiry() public {
+    function testSubmitMustLeaveTheRevealWindowAndTimeToJudgeBeforeExpiry() public {
         uint256 id = _funded(HIDDEN_TESTS);
         uint256 expiry = _core.getJob(id).expiredAt;
         uint256 window = _hook.getMarket(id).revealWindow;
-        vm.warp(expiry - window);
+        vm.warp(expiry - window - JUDGE_WINDOW);
         vm.prank(WORKER_TWO);
         vm.expectRevert(PayOnPassHook.SubmitTooLate.selector);
         _core.submit(id, keccak256(DELIVERY), DELIVERY);
         _assertStatus(id, IERC8183.Status.Funded);
 
-        vm.warp(expiry - window - 1);
+        vm.warp(expiry - window - JUDGE_WINDOW - 1);
         _submit(id, WORKER_TWO, DELIVERY);
         _assertStatus(id, IERC8183.Status.Submitted);
-        assertLt(_hook.revealDeadline(id), expiry);
+        assertLt(_hook.revealDeadline(id) + JUDGE_WINDOW, expiry);
+    }
+
+    function testSilentClientCannotRefundBeforeTheEvaluatorHasABlockToPay() public {
+        uint256 id = _funded(HIDDEN_TESTS);
+        uint256 expiry = _core.getJob(id).expiredAt;
+        uint256 window = _hook.getMarket(id).revealWindow;
+        bool accepted;
+        // Find the latest submission the hook accepts.
+        for (uint256 slack = 1; slack <= 60 && !accepted; ++slack) {
+            vm.warp(expiry - window - slack);
+            vm.prank(WORKER_TWO);
+            try _core.submit(id, keccak256(DELIVERY), DELIVERY) {
+                accepted = true;
+            } catch {}
+        }
+        assertTrue(accepted);
+
+        // With 12-second blocks, the first block after the reveal deadline can be 11 seconds late.
+        vm.warp(_hook.revealDeadline(id) + 11);
+        assertLt(block.timestamp, expiry);
+        vm.expectRevert(AgenticCommerce.NotExpired.selector);
+        _core.claimRefund(id);
+        vm.prank(EVALUATOR);
+        _core.complete(id, keccak256(REPORT), REPORT);
+        _assertStatus(id, IERC8183.Status.Completed);
     }
 
     function testRevealRequiresSubmittedJob() public {
