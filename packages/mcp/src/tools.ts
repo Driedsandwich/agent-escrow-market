@@ -240,7 +240,7 @@ export function createMcpServer(tools: ReturnType<typeof createToolHandlers>) {
     schema: Shape;
     handler: (input: z.infer<z.ZodObject<Shape>>) => CallToolResult | Promise<CallToolResult>;
   }) {
-    server.registerTool<z.ZodRawShape, z.ZodRawShape>(name, { description: tool.description, inputSchema: tool.schema }, async (input) => {
+    server.registerTool(name, { description: tool.description, inputSchema: z.object(tool.schema as z.ZodRawShape).strict() }, async (input) => {
       try {
         return await tool.handler(input as z.infer<z.ZodObject<Shape>>);
       } catch (error) {

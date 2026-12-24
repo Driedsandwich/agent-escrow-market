@@ -160,6 +160,16 @@ describe("market MCP tools", () => {
     expect(await readdir(path)).toEqual([]);
   });
 
+  it("refuses an argument name no tool uses", async () => {
+    await connect();
+    const { tools } = await client.listTools();
+    for (const { name } of tools) {
+      const result = await call(name, { not_an_argument: 1 });
+      expect(result.isError, name).toBe(true);
+      expect(JSON.stringify(result.content), name).toContain("not_an_argument");
+    }
+  });
+
   it("validates inputs and hides underlying RPC error details", async () => {
     await connect();
     await expect(call("place_bid", { job_id: -1, amount: "0" })).resolves.toMatchObject({ isError: true });
