@@ -29,6 +29,8 @@ contract PayOnPassHook is IPayOnPassHook {
 
     uint256 private constant MAX_ARTIFACT_BYTES = 12_000;
     uint256 private constant MAX_REPORT_BYTES = 4_000;
+    /// @dev Minimum time for the evaluator between the end of the reveal window and expiry.
+    uint256 private constant JUDGE_WINDOW = 30;
 
     /// @inheritdoc IPayOnPassHook
     address public immutable core;
@@ -133,7 +135,7 @@ contract PayOnPassHook is IPayOnPassHook {
         if (job.provider != address(0)) revert InvalidProvider();
         if (
             opening.bidDeadline <= block.timestamp || opening.revealWindow == 0 || amount == 0
-                || job.expiredAt <= uint256(opening.bidDeadline) + opening.revealWindow
+                || job.expiredAt <= uint256(opening.bidDeadline) + opening.revealWindow + JUDGE_WINDOW
         ) revert InvalidOpening();
         if (opening.taskPackage.length > MAX_ARTIFACT_BYTES) revert ArtifactTooLarge();
 
@@ -160,8 +162,8 @@ contract PayOnPassHook is IPayOnPassHook {
         (bytes32 deliverable, bytes memory delivery) = abi.decode(data, (bytes32, bytes));
         if (delivery.length > MAX_ARTIFACT_BYTES) revert ArtifactTooLarge();
         if (keccak256(delivery) != deliverable) revert HashMismatch();
-        // Leave the whole reveal window before expiry, so a refund can never race a pending reveal.
-        if (block.timestamp + market.revealWindow >= _job(jobId).expiredAt) revert SubmitTooLate();
+        // Leave the whole reveal window and time to judge, so a refund cannot race the reveal or the verdict.
+        if (block.timestamp + market.revealWindow + JUDGE_WINDOW >= _job(jobId).expiredAt) revert SubmitTooLate();
 
         market.submittedAt = SafeCast.toUint64(block.timestamp);
         emit DeliveryPublished(jobId, market.bestBidder, deliverable, delivery);

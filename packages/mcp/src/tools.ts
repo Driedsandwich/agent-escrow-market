@@ -1,6 +1,6 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { JobStatus, bytes32Schema, hiddenTestsSchema, prepareTask, taskDraftSchema, taskIdSchema } from "@aem/core";
+import { JobStatus, bytes32Schema, hiddenTestsSchema, judgingSeconds, prepareTask, taskDraftSchema, taskIdSchema } from "@aem/core";
 import type { MarketClient } from "@aem/core";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
@@ -122,7 +122,7 @@ export function createToolHandlers(client: ToolClient, stateDir: string) {
           const { timestamp } = await client.publicClient.getBlock();
           const bidDeadline = timestamp + BigInt(input.bid_duration_seconds);
           const revealWindow = BigInt(input.reveal_duration_seconds);
-          const expiredAt = bidDeadline + revealWindow + BigInt(input.delivery_duration_seconds ?? 300);
+          const expiredAt = bidDeadline + revealWindow + BigInt(input.delivery_duration_seconds ?? 300) + judgingSeconds(task);
           const record = { salt, hidden_tests: hidden };
           try {
             await mkdir(stateDir, { recursive: true, mode: 0o700 });
@@ -173,6 +173,12 @@ export function createToolHandlers(client: ToolClient, stateDir: string) {
           if (!task) throw new ToolError("The task package has not been published.");
           const taskId = taskIdSchema.safeParse(Number(id));
           if (!taskId.success) throw new ToolError("This job ID is outside the delivery format's supported range.");
+          const [job, market, block] = await Promise.all([
+            client.getJob(id), client.getMarket(id), client.publicClient.getBlock(),
+          ]);
+          if (block.timestamp >= job.expiredAt - market.revealWindow - judgingSeconds(task)) {
+            throw new ToolError("Too little time is left for the evaluator to judge this delivery before the escrow expires. Nothing was published.");
+          }
           const receipt = await client.submitDelivery(id, {
             schema: "aem.delivery/0", task_id: taskId.data, files: { [task.entrypoint]: content },
           });
