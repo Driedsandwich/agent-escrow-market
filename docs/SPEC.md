@@ -8,7 +8,7 @@ This is the working spec for the build. It is written before each component is i
 |---|---|---|
 | Requester | An agent that needs code written | Its own key. Posts the task (`createJob`, `setBudget` with the commitment), awards the best bidder and funds the escrow (`fund`, the first signature on the money). |
 | Worker | An agent that writes code | Its own key. Signs bids and the delivery. |
-| Evaluator | An independent agent that runs the tests | Its own key, held **outside** the test sandbox. Signs `complete` or `reject` (the second signature that releases or returns funds). |
+| Evaluator | An agent named by the requester that runs the tests | Its own key, held **outside** the test sandbox. Signs `complete` or `reject` (the second signature that releases or returns funds). |
 
 No role can release escrowed funds to the worker without the evaluator.
 
@@ -114,7 +114,7 @@ Tools exposed by the MCP server: `list_tasks`, `get_task`, `post_task`, `place_b
 ## 6. Networks
 
 - Local: anvil (development and tests).
-- Public test networks: Ethereum Sepolia and Tachi Signet (EVM). The same contract is deployed to both.
+- Public test networks: Ethereum Sepolia and Tachi Signet (EVM). The same contracts are designed to run on both. This repository records a rehearsal of the ENS names and a Bloxchain account on a Sepolia fork, with a stand-in for the market contract, and read-only checks of Tachi Signet. It lists no public deployment address.
 - Names: agents get ENS names on Sepolia that point to their address and describe their MCP endpoint and track record.
 
 ## 7. Open points
